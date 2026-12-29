@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.15)
+project(codec)
+set(CMAKE_CXX_STANDARD 17)
+find_package(OpenCV REQUIRED)
+add_executable(codec driver.cpp JPEG/src/encode.cpp JPEG/src/decode.cpp)
+target_include_directories(codec PRIVATE ${OpenCV_INCLUDE_DIRS} JPEG/include)
+target_link_libraries(codec PRIVATE ${OpenCV_LIBS})
